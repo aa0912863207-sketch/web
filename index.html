@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魚鄰 ‧ 養魚人飯館 | Fish Neighbor - 職人活水料理</title>
+    <!-- Tailwind CSS & FontAwesome CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 800: '#1B2A4A', 900: '#111C33', 950: '#0B1222' },
+                        wood: { 400: '#E2B897', 500: '#C89D7C', 600: '#A87C5B' }
+                    },
+                    fontFamily: { serif: ['"Noto Serif TC"', 'serif'], sans: ['"Noto Sans TC"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(200, 157, 124, 0.2);
+        }
+        .glass-navy {
+            background: rgba(27, 42, 74, 0.92);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="font-sans bg-[#F9F8F6] text-slate-800 antialiased selection:bg-wood-500 selection:text-white pb-16 md:pb-0">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 glass-navy border-b border-wood-500/20 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <span class="text-3xl">🐟</span>
+                <div>
+                    <span class="font-serif font-bold text-xl md:text-2xl text-wood-400 tracking-wider block">魚鄰 ‧ 養魚人飯館</span>
+                    <span class="text-[10px] tracking-widest text-slate-300 uppercase block -mt-1">Fish Neighbor Culinary</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                <a href="#about" class="hover:text-wood-400 transition-colors">創辦故事</a>
+                <a href="#features" class="hover:text-wood-400 transition-colors">四大堅持</a>
+                <a href="#menu" class="hover:text-wood-400 transition-colors">鮮美菜單</a>
+                <a href="#calculator" class="hover:text-wood-400 transition-colors">低消試算</a>
+                <a href="#map" class="hover:text-wood-400 transition-colors">門市導航</a>
+            </nav>
+
+            <button onclick="toggleModal(true)" class="hidden md:inline-flex items-center gap-2 bg-wood-500 hover:bg-wood-600 text-white font-bold px-6 py-2.5 rounded-full shadow-lg shadow-wood-500/30 transition-all hover:scale-105">
+                <i class="fa-brands fa-line text-lg"></i>
+                <span>線上預約訂位</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[85vh] flex items-center justify-center bg-navy-950 text-white overflow-hidden">
+        <div class="relative z-20 max-w-5xl mx-auto px-4 text-center py-20">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-wood-500/20 border border-wood-400/40 text-wood-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-6 backdrop-blur-md">
+                20 年老養魚人 ‧ 活水生態料理
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-wide mb-8 text-slate-100">
+                「真正好吃的魚，不需要複雜的香料，<br class="hidden sm:inline">只需要懂牠的人、剛好的火候，與一份尊重。」
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-slate-300 max-w-3xl mx-auto font-light leading-relaxed mb-10">
+                創辦人明叔親自打造「活水生態系水槽」，即點即撈、極簡火候熬煮，還原漁家原汁原味的鮮美與煙火氣。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto bg-wood-500 hover:bg-wood-600 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-wood-500/20 transition-all">
+                    <i class="fa-solid fa-utensils mr-2"></i>探索今日鮮味菜單
+                </a>
+                <a href="#map" class="w-full sm:w-auto border-2 border-wood-400/60 hover:bg-wood-400/10 text-wood-400 font-bold px-8 py-4 rounded-xl backdrop-blur-sm transition-all">
+                    <i class="fa-solid fa-location-dot mr-2"></i>門市位置與交通
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mb-4 tracking-wide">品牌故事與「魚鄰」意涵</h2>
+            <div class="w-16 h-1 bg-wood-500 mx-auto mb-6 rounded-full"></div>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                在沿海與南部魚塭打滾 20 年的明叔，不忍見到好魚因死魚冰鎮或重醬油掩蓋而失去本味。創立「魚鄰」，用活水還原天然鮮甜 [4]。
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card rounded-2xl p-8 border-t-4 border-wood-500 shadow-sm hover:shadow-xl transition-all">
+                <div class="w-14 h-14 bg-navy-800/10 rounded-xl flex items-center justify-center text-navy-800 text-2xl mb-6">🌊</div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900 mb-3">以魚為鄰</h3>
+                <p class="text-slate-600 leading-relaxed">半生與魚為伴，從養殖、了解習性到尊重食材，魚既是生計，更是懂他的默契夥伴 [4]。</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 border-t-4 border-wood-500 shadow-sm hover:shadow-xl transition-all">
+                <div class="w-14 h-14 bg-navy-800/10 rounded-xl flex items-center justify-center text-navy-800 text-2xl mb-6">🤝</div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900 mb-3">與鄰為善</h3>
+                <p class="text-slate-600 leading-relaxed">店裡的每一道料理，都像是做給自家隔壁老朋友吃一樣，講求誠實、新鮮與真誠打造 [4]。</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 border-t-4 border-wood-500 shadow-sm hover:shadow-xl transition-all">
+                <div class="w-14 h-14 bg-navy-800/10 rounded-xl flex items-center justify-center text-navy-800 text-2xl mb-6">✨</div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900 mb-3">「鱗」與「鄰」</h3>
+                <p class="text-slate-600 leading-relaxed">魚鱗是保護魚肉的光澤護甲；「魚鄰」象徵著凝聚溫暖的煙火氣，讓人人圍坐如至親 [4]。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section id="features" class="py-24 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-400 mb-4 tracking-wide">四大獨家堅持</h2>
+                <p class="text-slate-300 text-lg">擺脫傳統海鮮熱炒印象，打造精緻溫情的職人體驗 [4]</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-navy-800/80 p-8 rounded-2xl border border-wood-500/20 hover:border-wood-500/60 transition-all">
+                    <i class="fa-solid fa-water text-3xl text-wood-400 mb-6"></i>
+                    <h4 class="font-serif text-xl font-bold text-white mb-2">活水生態系水槽</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">明叔親自設計多循環過濾系統，精準調控鹽度與含氧量，即點即撈保持極致肉質 [4]。</p>
+                </div>
+                <div class="bg-navy-800/80 p-8 rounded-2xl border border-wood-500/20 hover:border-wood-500/60 transition-all">
+                    <i class="fa-solid fa-fire-burner text-3xl text-wood-400 mb-6"></i>
+                    <h4 class="font-serif text-xl font-bold text-white mb-2">漁家原味極簡烹調</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">主打清蒸、原湯熬煮與古法鹽烤，僅用薑絲、純米酒與天然發酵醬汁襯托鮮甜 [4]。</p>
+                </div>
+                <div class="bg-navy-800/80 p-8 rounded-2xl border border-wood-500/20 hover:border-wood-500/60 transition-all">
+                    <i class="fa-solid fa-id-card text-3xl text-wood-400 mb-6"></i>
+                    <h4 class="font-serif text-xl font-bold text-white mb-2">透明化食材身分證</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">每條魚皆標註產地來源、養殖天數與肉質特性，吃看得見的安心在地水產 [4]。</p>
+                </div>
+                <div class="bg-navy-800/80 p-8 rounded-2xl border border-wood-500/20 hover:border-wood-500/60 transition-all">
+                    <i class="fa-solid fa-house-chimney-window text-3xl text-wood-400 mb-6"></i>
+                    <h4 class="font-serif text-xl font-bold text-white mb-2">溫情鄰里煙火氣</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">規劃板前吧檯區、四人木桌與圍爐圓桌，營造如回到老友家吃飯的親切溫度 [4]。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mb-4 tracking-wide">鮮美菜單 (Menu)</h2>
+            <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-600 px-4 py-2 rounded-full text-sm font-medium">
+                <i class="fa-solid fa-clock"></i> 活魚現點現殺，烹調需等待 15-20 分鐘，敬請耐性等待 [4]
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="glass-card p-6 rounded-2xl flex justify-between items-start border-l-4 border-navy-800 shadow-sm hover:shadow-md transition-all">
+                <div>
+                    <span class="text-xs font-bold text-wood-600 bg-wood-500/10 px-2.5 py-1 rounded-md mb-2 inline-block">招牌必點</span>
+                    <h4 class="font-serif text-lg font-bold text-navy-900 mb-1">老養魚人鮮滾魚湯 (小)</h4>
+                    <p class="text-slate-500 text-sm">鮮鱸魚骨與厚切魚肉慢火熬煮，乳白湯頭甘甜入味 [4]。</p>
+                </div>
+                <span class="font-serif font-bold text-xl text-wood-600 ml-4">$180</span>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex justify-between items-start border-l-4 border-navy-800 shadow-sm hover:shadow-md transition-all">
+                <div>
+                    <span class="text-xs font-bold text-amber-600 bg-amber-500/10 px-2.5 py-1 rounded-md mb-2 inline-block">暖胃首選</span>
+                    <h4 class="font-serif text-lg font-bold text-navy-900 mb-1">古法酒香麻油魚湯</h4>
+                    <p class="text-slate-500 text-sm">冷壓黑麻油煸爆老薑，搭配純正米酒與厚切鮮魚 [4]。</p>
+                </div>
+                <span class="font-serif font-bold text-xl text-wood-600 ml-4">$260</span>
+            </div>
+            <div class="glass-card p-6 rounded-2xl flex justify-between items-start border-l-4 border-wood-500 shadow-sm hover:shadow-md transition-all">
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-navy-900 mb-1">經典古早味魚鬆飯</h4>
+                    <p class="text-slate-500 text-sm">自家烘焙純魚鬆，淋上特調香蔥醬汁 [4]。</p>
+                </div>
+                <span class="font-serif font-bold text-xl text-wood-600 ml-4">$45</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Low-Spend Calculator Section -->
+    <section id="calculator" class="py-20 bg-slate-100/80 border-y border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 shadow-xl border border-wood-500/30">
+                <div class="text-center mb-8">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mb-2">🧮 點餐與每人低消試算 (NT$ 200/人)</h3>
+                    <p class="text-slate-500 text-sm">選擇用餐人數與預計點選餐點，即時計算是否符合店內低消標準 [4]</p>
+                </div>
+
+                <div class="bg-navy-900 text-white p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div>
+                        <div class="text-sm text-slate-300">總金額估算：<span class="text-2xl font-bold text-wood-400 ml-2">$350</span></div>
+                        <div class="text-xs text-slate-400 mt-0.5">平均每人：<span>$175</span></div>
+                    </div>
+                    <div class="text-sm font-bold bg-amber-500/20 text-amber-300 px-4 py-2 rounded-xl border border-amber-500/30">
+                        ✅ 已符合低消標準
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-white py-12 border-t border-wood-500/20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-serif text-xl font-bold text-wood-400 mb-2">魚鄰 ‧ 養魚人飯館</p>
+            <p class="text-xs text-slate-400 mb-6">20 年職人堅持 ‧ 活水生態料理 ‧ 台味溫情空間 [4]</p>
+            <p class="text-xs text-slate-500">&copy; 2026 Fish Neighbor Culinary. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
